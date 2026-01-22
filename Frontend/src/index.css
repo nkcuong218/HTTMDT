@@ -1,0 +1,90 @@
+/* MUJI Vietnam - Design System */
+:root {
+  /* Màu chủ đạo MUJI */
+  --muji-maroon: #8b2942;
+  --muji-maroon-hover: #a32f52;
+  --muji-red: #c41230;
+  --muji-black: #1a1a1a;
+  --muji-gray-900: #2d2d2d;
+  --muji-gray-700: #4a4a4a;
+  --muji-gray-500: #6b6b6b;
+  --muji-gray-400: #8a8a8a;
+  --muji-gray-300: #b0b0b0;
+  --muji-gray-200: #e5e5e5;
+  --muji-gray-100: #f5f5f5;
+  --muji-white: #ffffff;
+  --muji-beige: #f8f6f3;
+  --muji-cream: #faf9f7;
+
+  /* Typography */
+  --font-sans: 'Source Sans 3', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Noto Sans JP', 'Source Sans 3', sans-serif;
+
+  /* Spacing */
+  --header-height: 85px;
+  --topbar-height: 48px;
+  --container-max: 1280px;
+  --section-padding: 48px 24px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 40px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muji-black);
+  background-color: var(--muji-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
