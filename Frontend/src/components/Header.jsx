@@ -1,9 +1,55 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const NAV_ITEMS = [
-  { label: 'Hàng Mới', href: '#', hasDropdown: false },
-  { label: 'Bán Chạy', href: '#', hasDropdown: false },
-  { label: 'Quần áo', href: '#', hasDropdown: true },
+  { label: 'Hàng Mới', href: '/new-arrivals', hasDropdown: false },
+  { label: 'Bán Chạy', href: '/bestseller', hasDropdown: false },
+  {
+    label: 'Quần áo',
+    href: '/clothing',
+    hasDropdown: true,
+    dropdownColumns: [
+      {
+        title: 'Trang Phục Nữ',
+        items: ['Áo Thun', 'Áo Sơ Mi & Áo Kiểu', 'Áo Khoác', 'Váy', 'Đầm', 'Quần Dài', 'Quần Ngắn', 'Đồ Lót', 'Đồ Mặc Nhà & Pyjama', 'GIÁ MỚI HẤP DẪN']
+      },
+      {
+        title: 'Trang Phục Nam',
+        items: ['Áo Thun', 'Áo Sơ Mi', 'Áo Khoác', 'Quần', 'Đồ Lót', 'Đồ Mặc Nhà & Pyjama', 'GIÁ MỚI HẤP DẪN']
+      },
+      {
+        title: 'Trang Phục Trẻ Em',
+        items: ['Trẻ Em', 'Em Bé', 'Đồ Mặc Nhà & Pyjama', 'Đồ Lót', 'Giày', 'Tất']
+      },
+      {
+        title: 'Túi',
+        items: ['Ví', 'Túi xách', 'Ba Lô', 'Vali']
+      },
+      {
+        title: 'Giày & Dép',
+        items: ['Giày Sandals', 'Giày Dệt', 'Giày Sneaker', 'Dép']
+      },
+      {
+        title: 'Phụ Kiện',
+        items: ['Dù & Áo Mưa', 'Nón & Mũ', 'Mũ Bảo Hiểm', 'Găng Tay', 'Khăn Choàng', 'Phụ Kiện Thời Trang', 'Thắt Lưng', 'Tất']
+      },
+      {
+        title: 'ƯU ĐÃI ĐẶC BIỆT',
+        items: ['Hàng Mới', 'Bán Chạy'],
+        isSpecial: true
+      },
+      {
+        title: 'Bộ Sưu Tập Linen 2025',
+        items: [],
+        highlight: true
+      },
+      {
+        title: 'Bộ sưu tập Thu Đông 2025',
+        items: [],
+        highlight: true
+      }
+    ]
+  },
   { label: 'Sức Khỏe & Làm Đẹp', href: '#', hasDropdown: true },
   { label: 'Gia Dụng', href: '#', hasDropdown: true },
   { label: 'Thực Phẩm', href: '#', hasDropdown: true },
@@ -27,26 +73,86 @@ export default function Header() {
           <span></span>
         </button>
 
-        <a href="/" className="header__logo">
-          <img 
-            src="https://api.muji.com.vn/media/.renditions/wysiwyg/home_block/MUJI-logo-black-105x68.png" 
-            alt="MUJI" 
+        <Link to="/" className="header__logo">
+          <img
+            src="https://api.muji.com.vn/media/.renditions/wysiwyg/home_block/MUJI-logo-black-105x68.png"
+            alt="MUJI"
             className="header__logo-img"
           />
-        </a>
+        </Link>
 
         <nav className={`header__nav ${menuOpen ? 'header__nav--open' : ''}`}>
           <ul className="header__nav-list">
             {NAV_ITEMS.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} className="header__nav-link">
-                  {item.label}
-                  {item.hasDropdown && (
-                    <svg className="header__nav-caret" width="8" height="6" viewBox="0 0 8 6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                      <path d="M1 1.5L4 4.5L7 1.5" />
-                    </svg>
-                  )}
-                </a>
+              <li key={item.label} className={`header__nav-item ${item.dropdownColumns ? 'header__nav-item--mega' : ''}`}>
+                {item.href.startsWith('/') ? (
+                  <Link to={item.href} className="header__nav-link">
+                    {item.label}
+                    {item.hasDropdown && (
+                      <svg className="header__nav-caret" width="8" height="6" viewBox="0 0 8 6" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M1 1.5L4 4.5L7 1.5" />
+                      </svg>
+                    )}
+                  </Link>
+                ) : (
+                  <a href={item.href} className="header__nav-link">
+                    {item.label}
+                    {item.hasDropdown && (
+                      <svg className="header__nav-caret" width="8" height="6" viewBox="0 0 8 6" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M1 1.5L4 4.5L7 1.5" />
+                      </svg>
+                    )}
+                  </a>
+                )}
+
+                {item.dropdownColumns && (
+                  <div className="mega-menu">
+                    <div className="mega-menu__container">
+                      <div className="mega-menu__columns">
+                        {/* Render standard columns first */}
+                        <div className="mega-menu__main-cols">
+                          {item.dropdownColumns.filter(col => !col.isSpecial && !col.highlight).map((col, idx) => (
+                            <div key={idx} className="mega-menu__col">
+                              <h3 className="mega-menu__title">{col.title}</h3>
+                              <ul className="mega-menu__list">
+                                {col.items.map((subItem, sIdx) => (
+                                  <li key={sIdx}>
+                                    <a href="#" className="mega-menu__link">{subItem}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Render Special Offer Column */}
+                        <div className="mega-menu__special-col">
+                          {item.dropdownColumns.filter(col => col.isSpecial).map((col, idx) => (
+                            <div key={idx} className="mega-menu__col mega-menu__col--special">
+                              <h3 className="mega-menu__title">{col.title}</h3>
+                              <ul className="mega-menu__list">
+                                {col.items.map((subItem, sIdx) => (
+                                  <li key={sIdx}>
+                                    <a href="#" className="mega-menu__link mega-menu__link--bold">{subItem}</a>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Render Bottom Highlights (Collection Links) */}
+                      <div className="mega-menu__bottom">
+                        {item.dropdownColumns.filter(col => col.highlight).map((col, idx) => (
+                          <a key={idx} href="#" className="mega-menu__highlight-link">
+                            {col.title}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </li>
             ))}
           </ul>
@@ -60,7 +166,7 @@ export default function Header() {
         </nav>
 
         <div className="header__right">
-          
+
           <div className="header__search">
             <svg className="header__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <circle cx="11" cy="11" r="8" />

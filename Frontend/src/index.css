@@ -1,8 +1,8 @@
 /* MUJI Vietnam - Design System */
 :root {
   /* Màu chủ đạo MUJI */
-  --muji-maroon: #8b2942;
-  --muji-maroon-hover: #a32f52;
+  --muji-maroon: #7F0019;
+  --muji-maroon-hover: #992035;
   --muji-red: #c41230;
   --muji-black: #1a1a1a;
   --muji-gray-900: #2d2d2d;
@@ -21,8 +21,8 @@
   --font-display: 'Noto Sans JP', 'Source Sans 3', sans-serif;
 
   /* Spacing */
-  --header-height: 85px;
-  --topbar-height: 48px;
+  --header-height: 80px;
+  --topbar-height: 40px;
   --container-max: 1280px;
   --section-padding: 48px 24px;
   --gap-sm: 8px;
@@ -35,7 +35,7 @@
   --transition-base: 0.3s ease;
 
   /* Shadows */
-  --shadow-soft: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-soft: 0 1px 4px rgba(0,0,0,0.05);
   --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
 }
 

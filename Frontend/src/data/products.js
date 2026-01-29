@@ -28,3 +28,16 @@ export const bestSellers = [
   { id: 11, name: 'Túi My Bag A4 Vải Sợi Đay', price: 68000 },
   { id: 12, name: 'Nến Thơm Mùi Gỗ Thông Nhật Hinoki', price: 97000 },
 ];
+
+export const clothingProducts = [
+  { id: 101, name: 'Áo Thun Nam Cổ Tròn', price: 249000, isNew: true },
+  { id: 102, name: 'Quần Jeans Nam Slim Fit', price: 999000 },
+  { id: 103, name: 'Váy Linen Nữ Dáng Dài', price: 1299000, isNew: true },
+  { id: 104, name: 'Áo Sơ Mi Nữ Vải Oxford', price: 499000 },
+  { id: 105, name: 'Áo Blazer Nam', price: 1999000 },
+  { id: 106, name: 'Áo Thun Nữ Cổ Tim', price: 249000 },
+  { id: 107, name: 'Quần Short Kaki Nam', price: 399000 },
+  { id: 108, name: 'Chân Váy Xếp Ly', price: 799000 },
+  { id: 10, name: 'MUJI Quần Denim Vải Cotton Linen', price: 981000, isNew: true },
+  { id: 11, name: 'MUJI Chân Váy Vải Linen Pha', price: 981000, isNew: true },
+];
